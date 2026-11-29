@@ -1,0 +1,202 @@
+openapi: 3.0.3
+info:
+  title: Bibliothèque - prêts et retards
+  version: 1.0.0
+paths:
+  /prets:
+    post:
+      summary: Enregistrer un prêt (US-02)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemandePret"
+      responses:
+        "201":
+          description: Prêt enregistré. La date de retour est calculée et imprimée sur le ticket (REQ-F-03, RM-02, RM-04, RM-08).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pret"
+        "400":
+          description: La demande est fausse et sera toujours refusée (exemplaire retiré RM-11, données mal écrites).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+              example:
+                message: L'exemplaire L3-a est retiré, il ne se prête plus (RM-11).
+        "409":
+          description: La demande est correcte, mais la situation du lecteur l'empêche (limite RM-01 et RM-10, livre en retard RM-05, suspension RM-06).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+              example:
+                message: Limite atteinte, un étudiant a au plus 3 livres en même temps (RM-01).
+  /retours:
+    post:
+      summary: Enregistrer un retour (US-04)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemandeRetour"
+      responses:
+        "200":
+          description: Retour enregistré. En cas de retard, la date de reprise des emprunts est calculée (RM-03, RM-06).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Retour"
+        "400":
+          description: Données mal écrites (code d'exemplaire manquant ou inconnu).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+              example:
+                message: Le code de l'exemplaire est obligatoire.
+        "409":
+          description: L'exemplaire n'est pas en prêt.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+              example:
+                message: L'exemplaire L1-a n'est pas en prêt.
+  /prets/retards:
+    get:
+      summary: Voir les prêts en retard du jour (US-12)
+      parameters:
+        - name: date
+          in: query
+          required: false
+          description: Jour à consulter (aujourd'hui s'il n'est pas donné)
+          schema:
+            type: string
+            format: date
+          example: "2026-12-04"
+      responses:
+        "200":
+          description: Liste des prêts en retard ce jour-là (RM-03)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PretEnRetard"
+        "400":
+          description: Paramètre invalide (date mal écrite)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+              example:
+                message: La date doit être écrite sous la forme AAAA-MM-JJ.
+components:
+  schemas:
+    DemandePret:
+      type: object
+      required: [carte, exemplaire]
+      properties:
+        carte:
+          type: string
+          description: Numéro de la carte du lecteur
+          example: E-1042
+        exemplaire:
+          type: string
+          description: Code de l'exemplaire
+          example: L1-a
+    Pret:
+      type: object
+      properties:
+        lecteur:
+          type: string
+          example: E-1042
+        exemplaire:
+          type: string
+          example: L1-a
+        datePret:
+          type: string
+          format: date
+          example: "2026-12-04"
+        dateRetourPrevue:
+          type: string
+          format: date
+          example: "2026-12-18"
+        dateRetour:
+          type: string
+          format: date
+          nullable: true
+          description: Vide tant que l'exemplaire n'est pas rendu
+        prolonge:
+          type: boolean
+          example: false
+        statut:
+          type: string
+          enum: [en cours, rendu, annulé]
+          example: en cours
+    DemandeRetour:
+      type: object
+      required: [exemplaire]
+      properties:
+        exemplaire:
+          type: string
+          example: L5-a
+    Retour:
+      type: object
+      properties:
+        exemplaire:
+          type: string
+          example: L5-a
+        lecteur:
+          type: string
+          example: E-1077
+        dateRetour:
+          type: string
+          format: date
+          example: "2026-11-30"
+        joursRetard:
+          type: integer
+          example: 3
+        dateReprise:
+          type: string
+          format: date
+          nullable: true
+          description: Date à partir de laquelle le lecteur peut emprunter de nouveau (vide s'il n'y a pas de retard)
+          example: "2026-12-06"
+    PretEnRetard:
+      type: object
+      properties:
+        lecteur:
+          type: string
+          example: E-1051
+        nom:
+          type: string
+          example: Amine
+        typeLecteur:
+          type: string
+          enum: [étudiant, enseignant]
+          example: étudiant
+        exemplaire:
+          type: string
+          example: L6-a
+        titre:
+          type: string
+          example: Algorithmique
+        dateRetourPrevue:
+          type: string
+          format: date
+          example: "2026-12-01"
+        joursRetard:
+          type: integer
+          example: 3
+    Erreur:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Le lecteur a un livre en retard (RM-05).
