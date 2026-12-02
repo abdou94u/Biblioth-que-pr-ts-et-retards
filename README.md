@@ -26,4 +26,3 @@ Une application pour la bibliothèque de la faculté. Au comptoir, le bibliothé
 - **TP2** : exigences v2, User Stories, exemples, critères d'acceptation et backlog.
 - **TP3** : diagramme de cas d'utilisation, modèle du domaine, contrat d'API et diagrammes de séquence pour US-02, US-04 et US-12.
 
-Les fichiers `.drawio.png` s'ouvrent comme des images, et aussi dans draw.io (app.diagrams.net) pour les modifier.
