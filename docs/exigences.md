@@ -58,3 +58,4 @@ Mise à jour des exigences v1 du TP1 (`tp/TP1-cadrage.md`) à partir des répons
 - Gestion du catalogue (R6, R12) : qui ajoute les ouvrages et retire les exemplaires, tous les bibliothécaires ou seulement le bibliothécaire en chef ? Hypothèse : le bibliothécaire.
 - Un lecteur peut-il emprunter deux exemplaires du même ouvrage ? (question venue des exemples de US-02) Hypothèse : oui, aucune règle ne l'interdit.
 - Un lecteur suspendu peut-il faire prolonger un prêt en cours ? (R3, R11) Hypothèse : oui, la suspension interdit d'emprunter, pas de prolonger.
+- Un exemplaire que le système croit encore prêté à un autre lecteur (son retour n'a pas été enregistré) peut-il être prêté ? (question venue du code de US-02) Hypothèse : le bibliothécaire enregistre d'abord le retour (US-04).

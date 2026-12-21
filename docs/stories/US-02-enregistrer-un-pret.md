@@ -39,50 +39,53 @@ Chaque demande part de cette situation : les demandes ne s'enchaînent pas.
 | 3  | Sara emprunte M1-a        | Acceptée, retour le vendredi 11/12  | RM-08 : 7 jours | 201 |
 | 4  | Mme Trabelsi emprunte M1-a | Acceptée, retour le vendredi 11/12 | RM-08 : 7 jours, enseignants compris | 201 |
 | 5  | Youssef emprunte L1-a     | Refusée                             | RM-01 : déjà 3 livres | 409 |
-| 6  | Ines emprunte L1-a        | Acceptée                            | RM-01 : 5e livre autorisé en dernière année | 201 |
+| 6  | Ines emprunte L1-a        | Acceptée, retour le vendredi 18/12  | RM-01 : 5e livre autorisé en dernière année | 201 |
 | 7  | Omar emprunte L1-a        | Refusée                             | RM-01 : déjà 5 livres en dernière année | 409 |
 | 8  | M. Haddad emprunte L1-a   | Refusée                             | RM-01 : déjà 6 livres | 409 |
 | 9  | Karim emprunte L1-a       | Refusée                             | RM-01 : déjà 3 livres, le manuel « courte durée » compte dans la limite (RM-10) | 409 |
 | 10 | Sami emprunte M1-a        | Refusée                             | RM-10 : il a déjà un manuel « courte durée » | 409 |
-| 11 | Nour emprunte L1-a        | Acceptée                            | RM-03 : son prêt n'est pas encore en retard | 201 |
+| 11 | Nour emprunte L1-a        | Acceptée, retour le vendredi 18/12  | RM-03 : son prêt n'est pas encore en retard | 201 |
 | 12 | Amine emprunte L1-a       | Refusée                             | RM-05 : il a un livre en retard | 409 |
 | 13 | Lina emprunte L1-a        | Refusée                             | RM-06 : suspendue jusqu'au 5/12 inclus | 409 |
-| 14 | Rim emprunte L1-a         | Acceptée                            | RM-06 : elle peut emprunter de nouveau à partir d'aujourd'hui | 201 |
+| 14 | Rim emprunte L1-a         | Acceptée, retour le vendredi 18/12  | RM-06 : elle peut emprunter de nouveau à partir d'aujourd'hui | 201 |
 | 15 | Sara emprunte L3-a        | Refusée                             | RM-11 : exemplaire retiré | 400 |
-| 16 | Sara emprunte L4-b        | À confirmer                         | Question ouverte : deux exemplaires du même ouvrage | 201 (hypothèse) |
+| 16 | Sara emprunte L4-b        | À confirmer (hypothèse : acceptée, retour le vendredi 18/12) | Question ouverte : deux exemplaires du même ouvrage | 201 (hypothèse) |
 
 400 : la demande elle-même est fausse (exemplaire retiré, données mal écrites). La renvoyer telle quelle donnera toujours 400.
 409 : la demande est correcte, mais la situation actuelle du lecteur l'empêche (limite, retard, suspension). Elle pourra réussir plus tard.
 
 ## Critères d'acceptation
-- [ ] Étant donné que nous sommes le vendredi 4 décembre et que Sara, étudiante,
+
+Chaque critère coché a son test : `tests/test_us02_criteres.py`. Chaque exemple a aussi ses deux tests : `tests/test_us02_exemples.py`.
+
+- [x] Étant donné que nous sommes le vendredi 4 décembre et que Sara, étudiante,
   a 1 prêt en cours, quand le bibliothécaire enregistre le prêt de L1-a à Sara,
   alors le prêt est accepté et le ticket indique le vendredi 18 décembre comme
   date de retour.
-- [ ] Étant donné que nous sommes le vendredi 4 décembre et que Mme Trabelsi,
+- [x] Étant donné que nous sommes le vendredi 4 décembre et que Mme Trabelsi,
   enseignante, a 5 prêts en cours, quand le bibliothécaire enregistre le prêt de
   L1-a à Mme Trabelsi, alors le prêt est accepté et la date de retour est le
   lundi 4 janvier, car le 3 janvier est un dimanche.
-- [ ] Étant donné que M1-a est un manuel « courte durée », quand le bibliothécaire
+- [x] Étant donné que M1-a est un manuel « courte durée », quand le bibliothécaire
   enregistre le prêt de M1-a à Mme Trabelsi le vendredi 4 décembre, alors le prêt
   est accepté et la date de retour est le vendredi 11 décembre.
-- [ ] Étant donné que Youssef, étudiant, a déjà 3 prêts en cours, quand le
+- [x] Étant donné que Youssef, étudiant, a déjà 3 prêts en cours, quand le
   bibliothécaire enregistre le prêt de L1-a à Youssef, alors le prêt est refusé
   et un message indique que sa limite de 3 livres est atteinte.
-- [ ] Étant donné qu'Ines, étudiante de dernière année, a 4 prêts en cours, quand
+- [x] Étant donné qu'Ines, étudiante de dernière année, a 4 prêts en cours, quand
   le bibliothécaire enregistre le prêt de L1-a à Ines, alors le prêt est accepté.
-- [ ] Étant donné que Sami a déjà le manuel « courte durée » M2-b, quand le
+- [x] Étant donné que Sami a déjà le manuel « courte durée » M2-b, quand le
   bibliothécaire enregistre le prêt du manuel M1-a à Sami, alors le prêt est
   refusé et un message indique qu'il a déjà un ouvrage « courte durée ».
-- [ ] Étant donné qu'Amine devait rendre un livre le mardi 1er décembre et ne
+- [x] Étant donné qu'Amine devait rendre un livre le mardi 1er décembre et ne
   l'a pas rendu, quand le bibliothécaire enregistre le prêt de L1-a à Amine le
   vendredi 4 décembre, alors le prêt est refusé et un message indique qu'il a un
   livre en retard.
-- [ ] Étant donné que Lina peut emprunter de nouveau à partir du 6 décembre,
+- [x] Étant donné que Lina peut emprunter de nouveau à partir du 6 décembre,
   quand le bibliothécaire enregistre le prêt de L1-a à Lina le vendredi
   4 décembre, alors le prêt est refusé et un message indique qu'elle est
   suspendue jusqu'au 5 décembre inclus.
-- [ ] Étant donné que L3-a est un exemplaire retiré, quand le bibliothécaire
+- [x] Étant donné que L3-a est un exemplaire retiré, quand le bibliothécaire
   enregistre le prêt de L3-a à Sara, alors le prêt est refusé et un message
   indique que cet exemplaire ne se prête plus.
 
@@ -91,3 +94,7 @@ Chaque demande part de cette situation : les demandes ne s'enchaînent pas.
   client ne disent pas si un lecteur peut avoir deux exemplaires du même
   ouvrage. On pose la question au client. Hypothèse en attendant : le prêt est
   accepté, car aucune règle ne l'interdit.
+- Un exemplaire que le système croit encore prêté à un autre lecteur (son
+  retour n'a pas été enregistré) : peut-on le prêter ? Les réponses du client
+  ne le disent pas. Hypothèse en attendant : le bibliothécaire enregistre
+  d'abord le retour (US-04). Ce cas n'est pas traité dans cette story.
